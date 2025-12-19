@@ -1,0 +1,58 @@
+STUDENT TREEMAP
+==================
+
+
+package labacts;
+
+public class StudentSet implements Comparable<StudentSet> {
+
+	Integer rollNo;
+	String Name;
+	Integer Marks;
+	Boolean  isPass;
+	public StudentSet(Integer rollNo, String name, Integer marks, Boolean isPass) {
+		super();
+		this.rollNo = rollNo;
+		Name = name;
+		Marks = marks;
+		this.isPass = isPass;
+	}
+	
+	
+	@Override
+	public String toString() {
+		return " [rollNo=" + rollNo + ", Name=" + Name + ", Marks=" + Marks + ", isPass=" + isPass + "]\n";
+	}
+
+	@Override
+	public int compareTo(StudentSet o) {
+		// TODO Auto-generated method stub
+		return this.rollNo-o.rollNo;
+	}
+	
+}
+
+
+
+package labacts;
+
+import java.util.TreeMap;
+
+public class StudentTreeMap {
+
+	public static void main(String[] args) {
+		TreeMap<Integer,StudentSet> map= new TreeMap<Integer,StudentSet>();
+		
+		map.put(1040,new StudentSet (10,"shiva",556,true));
+		map.put(1045,new StudentSet (27,"sree",150,false));
+		map.put(1048,new StudentSet (29,"Raja",456,true));
+		map.put(1025,new StudentSet (32,"suresh",256,false));
+		map.put(1036,new StudentSet (16,"Rani",156,false));
+		map.put(1087,new StudentSet (18,"ramesh",576,true));
+		
+
+                System.out.println(map);
+			
+	}
+
+}
